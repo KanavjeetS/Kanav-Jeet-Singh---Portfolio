@@ -1,0 +1,200 @@
+/* MagicBento component styling */
+.gooey-nav-container {
+  display: block;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(180px, auto);
+  }
+}
+
+.magic-bento-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  background: transparent !important; /* Reveal glassmorphism backdrop blur */
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: border-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Custom Liquid Glassmorphism Card Layer */
+.magic-bento-card-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-color: rgba(255, 255, 255, 0.025); /* Ultra-soft frosted white tint */
+  
+  /* Specular rim highlights */
+  -webkit-box-shadow: inset 2.5px 2.5px 0px -2.5px rgba(255, 255, 255, 0.45), inset 0 0 3px 1px rgba(255, 255, 255, 0.12);
+  box-shadow: inset 2.5px 2.5px 0px -2.5px rgba(255, 255, 255, 0.45), inset 0 0 3px 1px rgba(255, 255, 255, 0.12);
+  
+  /* Liquid glass distortion and backdrop blur */
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  -webkit-filter: url(#container-glass);
+  filter: url(#container-glass);
+  
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.magic-bento-card:hover .magic-bento-card-glass {
+  background-color: rgba(255, 255, 255, 0.055);
+  -webkit-box-shadow: inset 2.5px 2.5px 0px -2.5px rgba(255, 255, 255, 0.6), inset 0 0 4px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 2.5px 2.5px 0px -2.5px rgba(255, 255, 255, 0.6), inset 0 0 4px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Specific Row and Column Spans for beautiful layout matching screenshot */
+@media (min-width: 768px) {
+  /* Card 1: GenAI & LLMs */
+  .magic-bento-card:nth-child(1) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  /* Card 2: Backend Engine */
+  .magic-bento-card:nth-child(2) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  /* Card 3: Agentic AI (Tall Card) */
+  .magic-bento-card:nth-child(3) {
+    grid-column: span 1;
+    grid-row: span 2;
+    min-height: 400px;
+  }
+  /* Card 4: ML / DL Core (Large Card) */
+  .magic-bento-card:nth-child(4) {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 400px;
+  }
+  /* Card 5: Voice & Comms */
+  .magic-bento-card:nth-child(5) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  /* Card 6: Cloud & DevOps */
+  .magic-bento-card:nth-child(6) {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+/* Border Glow Mask Trick */
+.magic-bento-card--border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px; /* glow border thickness */
+  background: radial-gradient(
+    var(--glow-radius, 300px) circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(var(--glow-color, 132, 0, 255), var(--glow-intensity, 0)),
+    transparent 100%
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Background Radial Glow Spotlight inside individual card */
+.magic-bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    350px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(var(--glow-color, 132, 0, 255), calc(var(--glow-intensity, 0) * 0.05)),
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.magic-bento-card__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.magic-bento-card__label {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 245, 0.4);
+}
+
+.magic-bento-card__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: left;
+}
+
+.magic-bento-card__title {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #F5F5F5;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.magic-bento-card__description {
+  font-size: 13px;
+  color: rgba(245, 245, 245, 0.6);
+  line-height: 1.5;
+}
+
+/* Text Auto Hide option styling */
+.magic-bento-card--text-autohide .magic-bento-card__description {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.magic-bento-card--text-autohide:hover .magic-bento-card__description {
+  opacity: 0.95;
+}
+
+/* Floating Particle Container */
+.particle-container {
+  perspective: 1000px;
+}
+
+.particle {
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.global-spotlight {
+  will-change: left, top, opacity;
+  mix-blend-mode: screen;
+}

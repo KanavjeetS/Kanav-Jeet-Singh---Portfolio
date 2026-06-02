@@ -1,0 +1,16 @@
+.lanyard-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(1);
+  transform-origin: center;
+  touch-action: none;
+}
+
+.lanyard-wrapper canvas {
+  outline: none;
+  pointer-events: auto;
+}

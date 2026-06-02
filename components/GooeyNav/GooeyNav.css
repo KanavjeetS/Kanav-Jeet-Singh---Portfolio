@@ -1,0 +1,247 @@
+:root {
+  --linear-ease: linear(
+    0,
+    0.068,
+    0.19 2.7%,
+    0.804 8.1%,
+    1.037,
+    1.199 13.2%,
+    1.245,
+    1.27 15.8%,
+    1.274,
+    1.272 17.4%,
+    1.249 19.1%,
+    0.996 28%,
+    0.949,
+    0.928 33.3%,
+    0.926,
+    0.933 36.8%,
+    1.001 45.6%,
+    1.013,
+    1.019 50.8%,
+    1.018 54.4%,
+    1 63.1%,
+    0.995 68%,
+    1.001 85%,
+    1
+  );
+}
+
+.gooey-nav-container {
+  position: relative;
+  display: block !important;
+  
+  /* Portfolio custom color variables mapping for particles */
+  --color-1: #FF6B35; /* Warm Orange */
+  --color-2: #4FC3F7; /* Electric Blue */
+  --color-3: #ffffff; /* Soft White */
+}
+
+/* Enforce defensive row-flex horizontal navigation structure */
+.gooey-nav-container .gooey-nav-element {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: translate3d(0, 0, 0.01px) !important;
+  width: 100% !important;
+}
+
+.gooey-nav-container .gooey-nav-list {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1.2em !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  position: relative !important;
+  z-index: 3 !important;
+  color: white !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2) !important;
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .gooey-nav-container .gooey-nav-list {
+    gap: 2em !important;
+  }
+}
+
+.gooey-nav-container .gooey-nav-list li {
+  display: block !important;
+  float: left !important;
+  border-radius: 100vw !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease !important;
+  box-shadow: 0 0 0.5px 1.5px transparent !important;
+  color: rgba(245, 245, 245, 0.7) !important;
+  font-family: var(--font-space-grotesk), sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.15em !important;
+}
+
+.gooey-nav-container .gooey-nav-list li a {
+  display: inline-block !important;
+  padding: 0.8em 1.2em !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  outline: none !important;
+}
+
+.gooey-nav-container .gooey-nav-list li:focus-within:has(:focus-visible) {
+  box-shadow: 0 0 0.5px 1.5px white !important;
+}
+
+.gooey-nav-container .gooey-nav-list li::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 100vw !important;
+  background: white !important;
+  opacity: 0 !important;
+  transform: scale(0) !important;
+  transition: all 0.3s ease !important;
+  z-index: -1 !important;
+}
+
+.gooey-nav-container .gooey-nav-list li.active {
+  color: #0A0A0A !important;
+  text-shadow: none !important;
+}
+
+.gooey-nav-container .gooey-nav-list li.active::after {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.gooey-nav-container .effect {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  display: grid !important;
+  place-items: center !important;
+  z-index: 1 !important;
+}
+
+.gooey-nav-container .effect.text {
+  display: none !important; /* Hide duplicate misaligned text layer, keeping only the primary navbar link text */
+}
+
+.gooey-nav-container .effect.filter {
+  filter: url('#gooey-nav-filter') !important;
+  mix-blend-mode: normal !important;
+}
+
+.gooey-nav-container .effect.filter::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: white !important;
+  transform: scale(0) !important;
+  opacity: 0 !important;
+  z-index: -1 !important;
+  border-radius: 100vw !important;
+}
+
+.gooey-nav-container .effect.active::after {
+  animation: pill 0.3s ease both !important;
+}
+
+@keyframes pill {
+  to {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+  }
+}
+
+.particle,
+.point {
+  display: block !important;
+  opacity: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 100% !important;
+  transform-origin: center !important;
+}
+
+.particle {
+  --time: 5s !important;
+  position: absolute !important;
+  top: calc(50% - 8px) !important;
+  left: calc(50% - 8px) !important;
+  animation: particle calc(var(--time)) ease 1 -350ms !important;
+}
+
+.point {
+  background: var(--color) !important;
+  opacity: 1 !important;
+  animation: point calc(var(--time)) ease 1 -350ms !important;
+}
+
+@keyframes particle {
+  0% {
+    transform: rotate(0deg) translate(calc(var(--start-x)), calc(var(--start-y))) !important;
+    opacity: 1 !important;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45) !important;
+  }
+
+  70% {
+    transform: rotate(calc(var(--rotate) * 0.5)) translate(calc(var(--end-x) * 1.2), calc(var(--end-y) * 1.2)) !important;
+    opacity: 1 !important;
+    animation-timing-function: ease !important;
+  }
+
+  85% {
+    transform: rotate(calc(var(--rotate) * 0.66)) translate(calc(var(--end-x)), calc(var(--end-y))) !important;
+    opacity: 1 !important;
+  }
+
+  100% {
+    transform: rotate(calc(var(--rotate) * 1.2)) translate(calc(var(--end-x) * 0.5), calc(var(--end-y) * 0.5)) !important;
+    opacity: 1 !important;
+  }
+}
+
+@keyframes point {
+  0% {
+    transform: scale(0) !important;
+    opacity: 0 !important;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45) !important;
+  }
+
+  25% {
+    transform: scale(calc(var(--scale) * 0.25)) !important;
+  }
+
+  38% {
+    opacity: 1 !important;
+  }
+
+  65% {
+    transform: scale(var(--scale)) !important;
+    opacity: 1 !important;
+    animation-timing-function: ease !important;
+  }
+
+  85% {
+    transform: scale(var(--scale)) !important;
+    opacity: 1 !important;
+  }
+
+  100% {
+    transform: scale(0) !important;
+    opacity: 0 !important;
+  }
+}
