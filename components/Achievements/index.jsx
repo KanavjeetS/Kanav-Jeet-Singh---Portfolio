@@ -39,12 +39,12 @@ export default function Achievements() {
     {
       title: "B.Tech Graduation",
       metric: "GPA",
-      targetVal: 9, // Count to 9
-      suffix: "/10",
+      targetVal: 7.5,
+      suffix: "/10.0",
       desc: "Amity University B.Tech in Artificial Intelligence & Machine Learning (2022–2026).",
       icon: GraduationCap,
       accent: "#4FC3F7",
-      isYear: false,
+      decimals: 1,
     },
   ];
 
@@ -59,7 +59,9 @@ export default function Achievements() {
           onUpdate: (value) => {
             const el = document.getElementById(`metric-val-${idx}`);
             if (el) {
-              el.innerText = Math.floor(value).toString();
+              el.innerText = item.decimals 
+                ? value.toFixed(item.decimals) 
+                : Math.floor(value).toString();
             }
           },
           onComplete: () => {

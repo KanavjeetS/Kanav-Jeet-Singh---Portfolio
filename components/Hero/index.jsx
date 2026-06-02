@@ -6,7 +6,10 @@ import { Volume2, VolumeX } from "lucide-react";
 import CinematicLayer from "../CinematicLayer";
 import GradualBlur from "../GradualBlur";
 
+import { useApp } from "../AppContext";
+
 export default function Hero() {
+  const { lenis } = useApp();
   const videoRef = useRef(null);
   const containerRef = useRef(null);
   const [isMuted, setIsMuted] = useState(true); // Muted by default to satisfy browser autoplay policies
@@ -85,7 +88,11 @@ export default function Hero() {
     e.stopPropagation();
     const aboutSec = document.getElementById("about");
     if (aboutSec) {
-      aboutSec.scrollIntoView({ behavior: "smooth" });
+      if (lenis) {
+        lenis.scrollTo(aboutSec, { duration: 1.2 });
+      } else {
+        aboutSec.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 

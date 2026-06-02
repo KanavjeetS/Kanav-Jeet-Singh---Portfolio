@@ -1,0 +1,11 @@
+# Ignore large archives and source files for Vercel
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.docx
+node_modules
+.next
+.git
+.agent
+ui-ux-pro-max-skill

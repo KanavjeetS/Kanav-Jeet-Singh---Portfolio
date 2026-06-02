@@ -98,3 +98,13 @@
   width: 100%;
   height: 1px;
 }
+
+/* Styles for window-level scroll stacking, preventing height clipping and providing pinning scroll tracks */
+.scroll-stack-scroller.use-window-scroll {
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+.scroll-stack-scroller.use-window-scroll .scroll-stack-end {
+  height: 120vh;
+}

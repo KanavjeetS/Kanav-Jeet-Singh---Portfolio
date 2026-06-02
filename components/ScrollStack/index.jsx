@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useCallback } from 'react';
+import { useLayoutEffect, useRef, useCallback, useEffect } from 'react';
 import Lenis from 'lenis';
+import { useApp } from '../AppContext';
 import './ScrollStack.css';
 
 export const ScrollStackItem = ({ children, itemClassName = '' }) => (
@@ -21,6 +22,7 @@ const ScrollStack = ({
   useWindowScroll = false,
   onStackComplete
 }) => {
+  const { lenis: globalLenis } = useApp();
   const scrollerRef = useRef(null);
   const stackCompletedRef = useRef(false);
   const animationFrameRef = useRef(null);
@@ -210,28 +212,7 @@ const ScrollStack = ({
 
   const setupLenis = useCallback(() => {
     if (useWindowScroll) {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 2,
-        infinite: false,
-        wheelMultiplier: 1,
-        lerp: 0.1,
-        syncTouch: true,
-        syncTouchLerp: 0.075
-      });
-
-      lenis.on('scroll', handleScroll);
-
-      const raf = time => {
-        lenis.raf(time);
-        animationFrameRef.current = requestAnimationFrame(raf);
-      };
-      animationFrameRef.current = requestAnimationFrame(raf);
-
-      lenisRef.current = lenis;
-      return lenis;
+      return null;
     } else {
       const scroller = scrollerRef.current;
       if (!scroller) return;
@@ -271,11 +252,7 @@ const ScrollStack = ({
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const cards = Array.from(
-      useWindowScroll
-        ? document.querySelectorAll('.scroll-stack-card')
-        : scroller.querySelectorAll('.scroll-stack-card')
-    );
+    const cards = Array.from(scroller.querySelectorAll('.scroll-stack-card'));
 
     cardsRef.current = cards;
     const transformsCache = lastTransformsRef.current;
@@ -296,7 +273,14 @@ const ScrollStack = ({
     // Calculate untransformed layout offsets immediately after DOM elements are available
     calculateOffsets();
 
-    setupLenis();
+    if (useWindowScroll) {
+      if (globalLenis) {
+        globalLenis.on('scroll', handleScroll);
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    } else {
+      setupLenis();
+    }
 
     // Trigger initial layout drawing
     updateCardTransforms();
@@ -308,6 +292,15 @@ const ScrollStack = ({
 
     window.addEventListener('resize', handleResize, { passive: true });
 
+    // Set up ResizeObserver to handle any dynamic loading/layout height shifts
+    const resizeObserver = new ResizeObserver(() => {
+      calculateOffsets();
+      updateCardTransforms();
+    });
+    if (document.body) {
+      resizeObserver.observe(document.body);
+    }
+
     return () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
@@ -315,7 +308,14 @@ const ScrollStack = ({
       if (lenisRef.current) {
         lenisRef.current.destroy();
       }
+      if (useWindowScroll) {
+        if (globalLenis) {
+          globalLenis.off('scroll', handleScroll);
+        }
+        window.removeEventListener('scroll', handleScroll);
+      }
       window.removeEventListener('resize', handleResize);
+      resizeObserver.disconnect();
       stackCompletedRef.current = false;
       cardsRef.current = [];
       transformsCache.clear();
@@ -335,11 +335,13 @@ const ScrollStack = ({
     onStackComplete,
     setupLenis,
     updateCardTransforms,
-    calculateOffsets
+    calculateOffsets,
+    globalLenis,
+    handleScroll
   ]);
 
   return (
-    <div className={`scroll-stack-scroller ${className}`.trim()} ref={scrollerRef}>
+    <div className={`scroll-stack-scroller ${useWindowScroll ? 'use-window-scroll' : ''} ${className}`.trim()} ref={scrollerRef}>
       <div className="scroll-stack-inner">
         {children}
         {/* Spacer so the last pin can release cleanly */}

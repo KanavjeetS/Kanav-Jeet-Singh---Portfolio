@@ -9,7 +9,7 @@ const GooeyNav = dynamic(() => import("../GooeyNav"), {
 });
 
 export default function Navigation() {
-  const { activeSection } = useApp();
+  const { activeSection, lenis } = useApp();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,11 @@ export default function Navigation() {
   const handleLinkClick = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      if (lenis) {
+        lenis.scrollTo(el, { duration: 1.2 });
+      } else {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
