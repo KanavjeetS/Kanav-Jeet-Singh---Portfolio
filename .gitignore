@@ -48,3 +48,7 @@ next-env.d.ts
 
 
 .vercel
+
+# Third-party agent skill packs (keep local copies out of the repo)
+ui-ux-pro-max-skill/
+.agent/
